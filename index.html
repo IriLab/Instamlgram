@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instamlgram</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="mon-logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/uicons-regular-straight/css/uicons-regular-straight.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <h1>Instamlgram</h1>
+      <button class="btn-create" id="open-modal-btn">
+        Nouvelle publication
+      </button>
+    </header>
+    <!-- Feed -->
+    <main id="feed"></main>
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="modal-title">Nouvelle publication</span>
+          <button class="close-btn" id="close-modal-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="preview-area" id="preview-area">
+            <div class="preview-placeholder" id="upload-trigger">
+              <i
+                class="fi fi-rs-mode-landscape"
+                style="
+                  font-size: 48px;
+                  opacity: 0.7;
+                  display: block;
+                  text-align: center;
+                  cursor: pointer; ">
+              </i>
+              <p style="font-size: 0.9rem">Ajouter une photo</p>
+            </div>
+            <img
+              id="preview-img"
+              class="f-normal"
+              style="display: none"
+              alt="Aperçu"
+            />
+          </div>
+          <input type="file" id="file-input" accept="image/*" />
+
+          <div class="filters-section" id="filters-section">
+            <div class="section-title">Filtres</div>
+            <div class="filters-grid" id="filters-grid"></div>
+          </div>
+
+          <div>
+            <div class="section-title">Légende</div>
+            <textarea
+              class="caption-input"
+              id="caption-input"
+              rows="3"
+              placeholder="Ajoutez une légende..."
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="publish-btn" id="publish-btn" disabled>Publier</button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js" defer></script>
+  </body>
+</html>

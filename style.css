@@ -1,0 +1,372 @@
+
+/*  initialisation du style */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+body {
+  background-color: #f8f8f8;
+  color: #333;
+  padding-bottom: 60px;
+}
+
+/*  En-tête  */
+header {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+}
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #9c88b6;
+}
+
+/* Boutons */
+.btn-create,
+.publish-btn {
+  background-color: #9c88b6;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-create:hover,
+.publish-btn:hover {
+  opacity: 0.9;
+}
+.btn-create:disabled,
+.publish-btn:disabled {
+  background-color: #d1c4e0;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/*  Mise en page  */
+main {
+  max-width: 600px;
+  margin: 20px auto;
+  width: 100%;
+  padding: 0 10px;
+}
+
+/*  Cartes de publication  */
+.post-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.post-header {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+.username {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.post-image-container {
+  width: 100%;
+  background: #f0f0f0;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.post-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: filter 0.3s;
+}
+
+.post-footer {
+  padding: 10px 14px;
+}
+.action-bar {
+  margin-bottom: 10px;
+  display: flex;
+  gap: 16px;
+}
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.5rem;
+  color: #555;
+}
+.action-btn.liked {
+  color: #765e93;
+  animation: pop 0.3s;
+}
+
+.likes-count {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  color: #444;
+}
+.caption {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #444;
+}
+.date-text {
+  font-size: 0.7rem;
+  color: #999;
+  margin-top: 5px;
+  display: block;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/*  Fenêtre modale  */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 15px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  flex-shrink: 0;
+}
+.modal-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #444;
+}
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.modal-body {
+  padding: 15px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.modal-footer {
+  padding: 15px;
+  border-top: 1px solid #f0f0f0;
+  background: white;
+  flex-shrink: 0;
+}
+
+/*  Aperçu et Téléchargement  */
+.preview-area {
+  width: 100%;
+  min-height: 200px;
+  background: #fcfcfc;
+  border: 2px dashed #dcdcdc;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: border 0.3s;
+}
+.preview-area.has-image {
+  border: none;
+  background: #333;
+}
+.preview-area img {
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  transition: filter 0.2s;
+}
+#file-input {
+  display: none;
+}
+.preview-placeholder {
+  text-align: center;
+  color: #999;
+  cursor: pointer;
+  padding: 20px;
+}
+
+/*  Filtres CSS  */
+.f-normal {
+  filter: none;
+}
+.f-grayscale {
+  filter: grayscale(100%);
+}
+.f-sepia {
+  filter: sepia(100%);
+}
+.f-contrast {
+  filter: contrast(140%);
+}
+.f-brightness {
+  filter: brightness(130%);
+}
+.f-invert {
+  filter: invert(100%);
+}
+.f-blur {
+  filter: blur(3px);
+}
+.f-hue {
+  filter: hue-rotate(90deg);
+}
+.f-saturate {
+  filter: saturate(200%);
+}
+.f-vintage {
+  filter: sepia(50%) contrast(120%) brightness(80%) hue-rotate(-10deg);
+}
+
+.filters-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #888;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.filter-option {
+  cursor: pointer;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #eee;
+  border: 2px solid transparent;
+  position: relative;
+  aspect-ratio: 1;
+}
+.filter-option.active {
+  border-color: #9c88b6;
+}
+.filter-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.filter-preview-label {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 10px;
+  padding: 2px 0;
+  text-align: center;
+}
+
+.caption-input {
+  width: 100%;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 0.95rem;
+  resize: none;
+  background: #fcfcfc;
+  color: #444;
+}
+.caption-input:focus {
+  border-color: #9c88b6;
+  background: white;
+  outline: none;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 50px;
+  color: #999;
+}
